@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width initial-scale=1.0">
+        <title>EAS Audio Generator</title>
+
+        <!-- Link our external stylesheet-->
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link rel="stylesheet" href="./Styles/index.css">
+    <style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width: 640px){.container{max-width:640px}}@media (min-width: 768px){.container{max-width:768px}}@media (min-width: 1024px){.container{max-width:1024px}}@media (min-width: 1280px){.container{max-width:1280px}}@media (min-width: 1536px){.container{max-width:1536px}}.mb-1{margin-bottom:0.25rem}.mb-6{margin-bottom:1.5rem}.mr-2{margin-right:0.5rem}.mt-4{margin-top:1rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-8{height:2rem}.min-h-screen{min-height:100vh}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-full{width:100%}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.items-center{align-items:center}.justify-center{justify-content:center}.gap-6{gap:1.5rem}.space-x-1 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.25rem * var(--tw-space-x-reverse));margin-left:calc(0.25rem * calc(1 - var(--tw-space-x-reverse)))}.overflow-x-auto{overflow-x:auto}.whitespace-nowrap{white-space:nowrap}.break-all{word-break:break-all}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t-2{border-top-width:2px}.border-gray-200{--tw-border-opacity:1;border-color:rgb(229 231 235 / var(--tw-border-opacity, 1))}.border-gray-300{--tw-border-opacity:1;border-color:rgb(209 213 219 / var(--tw-border-opacity, 1))}.border-gray-400{--tw-border-opacity:1;border-color:rgb(156 163 175 / var(--tw-border-opacity, 1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.bg-gray-100{--tw-bg-opacity:1;background-color:rgb(243 244 246 / var(--tw-bg-opacity, 1))}.bg-gray-50{--tw-bg-opacity:1;background-color:rgb(249 250 251 / var(--tw-bg-opacity, 1))}.bg-red-100{--tw-bg-opacity:1;background-color:rgb(254 226 226 / var(--tw-bg-opacity, 1))}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.px-4{padding-left:1rem;padding-right:1rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.pb-3{padding-bottom:0.75rem}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175 / var(--tw-text-opacity, 1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128 / var(--tw-text-opacity, 1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99 / var(--tw-text-opacity, 1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81 / var(--tw-text-opacity, 1))}.text-gray-800{--tw-text-opacity:1;color:rgb(31 41 55 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-150{transition-duration:150ms}.ease-in-out{transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1)}.hover\:bg-red-700:hover{--tw-bg-opacity:1;background-color:rgb(185 28 28 / var(--tw-bg-opacity, 1))}.disabled\:opacity-50:disabled{opacity:0.5}@media (min-width: 640px){.sm\:p-8{padding:2rem}}@media (min-width: 768px){.md\:col-span-2{grid-column:span 2 / span 2}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:p-10{padding:2.5rem}}</style></head>
+
+    <body class="p-4 sm:p-8 min-h-screen flex items-center justify-center">
+        <div class="container bg-white p-6 md:p-10 rounded-xl card w-full">
+            <h1 class="text-3xl font-bold text-gray-800 mb-6 border-b pb-3 flex items-center">
+                <svg class="w-8 h-8 mr-2 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                EAS Audio Sequence Generator
+            </h1>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <!-- Originator Code -->
+                <div>
+                    <label for="originator" class="block text-sm font-medium text-gray-700 mb-1">Originator (ORG)</label>
+                    <select id="originator" class="form-select bg-gray-50">
+                        <option value="PEP">PEP - Primary Entry Point System</option>
+                        <option value="CIV">CIV - Civil Authorities</option>
+                        <option value="WMO">WMO - Weather Forecast Office</option>
+                        <option value="EAS">EAS - Emergency Alert System</option>
+                    </select>
+                </div>
+                
+                <!-- Event Code -->
+                <div>
+                    <label for="event" class="block text-sm font-medium text-gray-700 mb-1">Event Code (EVT)</label>
+                    <select id="event" class="form-select bg-gray-50">
+                        <option value="ADR">ADR - Administrative Message</option>
+                        <option value="AVA">AVA - Avalanche Watch</option>
+                        <option value="AVW">AVW - Avalanche Warning</option>
+
+                        <option value="BLU">BLU - Blue Alert</option>
+                        <option value="BZW">BZW - Blizzard Warning</option>
+
+                        <option value="CAE">CAE - Child Abduction Emergency</option>
+                        <option value="CFW">CFW - Coastal Flood Warning</option>
+                        <option value="CDW">CDW - Civil Danger Warning</option>
+                        <option value="CEM">CEM - Civil Emergency Message</option>
+                        <option value="CFA">CFA - Coastal Flood Watch</option>
+
+                        <option value="DMO">DMO - Demo Warning</option>
+                        <option value="DSW">DSW - Dust Storm Warning</option>
+
+                        <option value="EAN">EAN - Emergency Action Notification (Presidential)</option>
+                        <option value="EQW">EQW - Earthquake Warning</option>
+                        <option value="EVI">EVI - Evacuation Immediate</option>
+                        <option value="EWW">EWW - Extreme Flood Warning</option>
+
+                        <option value="FFA">FFA - Flash Flood Watch</option>
+                        <option value="FFW">FFW - Flash Flood Warning</option>
+                        <option value="FFS">FFS - Flash Flood Statement</option>
+                        <option value="FLA">FLA - Flood Watch</option>
+                        <option value="FLS">FLA - Flood Statement</option>
+                        <option value="FLW">FLW - Flood Warning</option>
+                        <option value="FRW">FRW - Fire Warning</option>
+
+                        <option value="HLS">HLS - Hurricane Statement</option>
+                        <option value="HMW">HMW - Hazardous Materials Warning</option>
+                        <option value="HUA">HUA - Hurricane Watch</option>
+                        <option value="HUW">HUW - Hurricane Warning</option>
+                        <option value="HWA">HWA - High Wind Watch</option>
+                        <option value="HWW">HWW - High Wind Warning</option>
+
+                        <option value="LAE">LAE - Local Area Emergency</option>
+                        <option value="LEW">LEW - Law Enforcement Warning</option>
+                        
+                        <option value="NUW">NUW - Nuclear Power Plant Warning</option>
+
+                        <option value="RHW">RHW - Radiological Hazzard Warning</option>
+                        <option value="RMT">RMT - Required Monthly Test</option>
+                        <option value="RWT" selected="">RWT - Required Weekly Test</option>
+
+                        <option value="SVA">SVA - Severe Thunderstorm Watch</option>
+                        <option value="SVR">SVR - Severe Thunderstorm Warning</option>
+                        <option value="SVS">SVS - Severe Thunderstorm Statement</option>
+                        <option value="SMW">SMW - Special Marine Warning</option>
+                        <option value="SPS">SPS - Special Weather Statement</option>
+                        <option value="SPW">SPW - Shelter In Place Warning</option>
+                        <option value="SQW 2">SQW 2 - Snow Squall Warning</option>
+                        <option value="SSA">SSA - Storm Surge Watch</option>
+                        <option value="SSW">SSW - Storm Surge Warning</option>
+                        <option value="SVR">SVR - Severe Thunderstorm Warning</option>
+
+                        <option value="TOA">TOA - Tornado Watch</option>
+                        <option value="TOE">TOE - 911 Telephone Outage Emergency</option>
+                        <option value="TOR">TOR - Tornado Warning</option>
+                        <option value="TRA">TRA - Tropical Storm Watch</option>
+                        <option value="TRW">TRW - Tropical Storm Warning</option>
+                        <option value="TSA">TSA - Tsunami Watch</option>
+                        <option value="TSW">TSW - Tsunami Warning</option>
+
+                        <option value="VOW">VOW - Volcano Warning</option>
+                        
+                        <option value="WSA">WSA - Winter Storm Watch</option>
+                        <option value="WSW">WSW - Winter Storm Warning</option>
+                    </select>
+                </div>
+
+                <!-- Duration -->
+                <div>
+                    <label for="duration" class="block text-sm font-medium text-gray-700 mb-1">Duration (LLLL - HHMM)</label>
+                    <input type="text" id="duration" value="0030" maxlength="4" placeholder="e.g., 0030 for 30 minutes" class="form-input bg-gray-50">
+                </div>
+                <!-- Location Code -->
+                <div>
+                    <label for="location" class="block text-sm font-medium text-gray-700 mb-1">Location Code (LOC)</label>
+                    <input type="text" id="location" value="000000" maxlength="6" placeholder="e.g., 000000 for all-clear" class="form-input bg-gray-50">
+                </div>
+                <!-- Emitter ID -->
+                <div class="md:col-span-2">
+                    <label for="emitter" class="block text-sm font-medium text-gray-700 mb-1">Emitter ID (MMMMMMMM - Station ID)</label>
+                    <input type="text" id="emitter" value="KGMU-FM" maxlength="8" placeholder="e.g., KGMU-FM" class="form-input bg-gray-50">
+                </div>
+            </div>
+
+            <!-- Message Text Area -->
+            <div class="mb-6">
+                <label for="message-text" class="block text-sm font-medium text-gray-700 mb-1">Alert Message (Text-to-Speech)</label>
+                <textarea id="message-text" rows="3" class="form-textarea bg-gray-50">This is a test of the Emergency Alert System. This is only a test. Had this been an actual emergency, you would have been given further instructions.</textarea>
+            </div>
+
+            <!-- SAME Header Preview -->
+            <div class="mb-6 bg-gray-100 p-4 rounded-lg border border-gray-300">
+                <p class="text-sm font-medium text-gray-700 mb-1">Generated SAME Header Preview:</p>
+                <code id="same-preview" class="block text-sm font-mono text-indigo-700 break-all">ZCZC-WMO-BZW-DK32FW+0330-0039-KWMYX-FM-</code>
+            </div>
+
+            <!-- Playback Status Display - UPDATED to include explicit delays -->
+            <div id="playback-status" class="mb-6 p-3 bg-gray-50 rounded-lg border border-gray-300 overflow-x-auto whitespace-nowrap flex items-center space-x-1 text-xs text-gray-600">
+                <span id="status-h1" class="sequence-part border border-gray-400">Header #1</span>
+                <span id="status-d1" class="sequence-part text-gray-500 border border-gray-200">(1s Delay)</span>
+                <span id="status-h2" class="sequence-part border border-gray-400">Header #2</span>
+                <span id="status-d2" class="sequence-part text-gray-500 border border-gray-200">(1s Delay)</span>
+                <span id="status-h3" class="sequence-part border border-gray-400">Header #3</span>
+                <span class="text-gray-400 font-bold">&gt;</span>
+                <span id="status-tone" class="sequence-part border border-gray-400">Tone</span>
+                <span class="text-gray-400 font-bold">&gt;</span>
+                <span id="status-message" class="sequence-part border border-gray-400">Message</span>
+                <span class="text-gray-400 font-bold">&gt;</span>
+                <span id="status-e1" class="sequence-part border border-gray-400">EOM #1</span>
+                <span id="status-d3" class="sequence-part text-gray-500 border border-gray-200">(1s Delay)</span>
+                <span id="status-e2" class="sequence-part border border-gray-400">EOM #2</span>
+                <span id="status-d4" class="sequence-part text-gray-500 border border-gray-200">(1s Delay)</span>
+                <span id="status-e3" class="sequence-part border border-gray-400">EOM #3</span>
+            </div>
+
+            <!-- Action Button -->
+            <button id="generate-button" class="w-full py-3 px-4 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-lg transition duration-150 ease-in-out flex items-center justify-center disabled:opacity-50" onclick="handleGenerationAndPlay()">
+                <span id="button-icon-play">
+                    <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </span>
+                <span id="button-icon-loading" class="hidden flex items-center">
+                    <div class="h-5 w-5 rounded-full border-2 border-t-2 border-white running-indicator mr-2"></div>
+                    Generating Audio...
+                </span>
+                <span id="button-text">Generate &amp; Play EAS Sequence</span>
+            </button>
+
+            <div id="error-message" class="mt-4 text-red-600 font-semibold hidden p-3 bg-red-100 rounded-lg"></div>
+
+        </div>
+
+        <script src="./Scripts/index.js"></script>   
+    
+</body></html>
