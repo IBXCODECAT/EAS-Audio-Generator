@@ -120,29 +120,20 @@
                 </div>
             </div>
 
-            <!-- Message Text Area -->
-            <div class="mb-6">
-                <label for="message-text" class="block text-sm font-medium text-gray-700 mb-1">Alert Message (Text-to-Speech)</label>
-                <textarea id="message-text" rows="3" class="form-textarea bg-gray-50">This is a test of the Emergency Alert System. This is only a test. Had this been an actual emergency, you would have been given further instructions.</textarea>
-            </div>
-
             <!-- SAME Header Preview -->
             <div class="mb-6 bg-gray-100 p-4 rounded-lg border border-gray-300">
                 <p class="text-sm font-medium text-gray-700 mb-1">Generated SAME Header Preview:</p>
                 <code id="same-preview" class="block text-sm font-mono text-indigo-700 break-all">ZCZC-WMO-BZW-DK32FW+0330-0039-KWMYX-FM-</code>
             </div>
 
-            <!-- Playback Status Display - UPDATED to include explicit delays -->
-            <div id="playback-status" class="mb-6 p-3 bg-gray-50 rounded-lg border border-gray-300 overflow-x-auto whitespace-nowrap flex items-center space-x-1 text-xs text-gray-600">
+            <div id="playback-status" class="mb-6 p-3 bg-gray-50 rounded-lg border border-gray-300 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-600">
                 <span id="status-h1" class="sequence-part border border-gray-400">Header #1</span>
                 <span id="status-d1" class="sequence-part text-gray-500 border border-gray-200">(1s Delay)</span>
                 <span id="status-h2" class="sequence-part border border-gray-400">Header #2</span>
                 <span id="status-d2" class="sequence-part text-gray-500 border border-gray-200">(1s Delay)</span>
                 <span id="status-h3" class="sequence-part border border-gray-400">Header #3</span>
                 <span class="text-gray-400 font-bold">&gt;</span>
-                <span id="status-tone" class="sequence-part border border-gray-400">Tone</span>
-                <span class="text-gray-400 font-bold">&gt;</span>
-                <span id="status-message" class="sequence-part border border-gray-400">Message</span>
+                <span id="status-tone" class="sequence-part text-gray-500 border border-gray-200">(8s [853Hz/960Hz])</span>
                 <span class="text-gray-400 font-bold">&gt;</span>
                 <span id="status-e1" class="sequence-part border border-gray-400">EOM #1</span>
                 <span id="status-d3" class="sequence-part text-gray-500 border border-gray-200">(1s Delay)</span>

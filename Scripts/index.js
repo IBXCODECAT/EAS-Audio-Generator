@@ -11,61 +11,122 @@ const AUDIO_SAMPLE_RATE = 44100;
 const SAME_PREAMBLE_CHAR = String.fromCharCode(0xAB);
 const SAME_PREAMBLE = SAME_PREAMBLE_CHAR.repeat(10); // Using 10 cycles as common practice
 
-// --- Firebase/Auth/API Key Setup (Required for Canvas Environment) ---
-const apiKey = ""; // API Key for Gemini API, left blank for Canvas environment injection.
-const ttsModel = "gemini-2.5-flash-preview-tts";
-const ttsApiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${ttsModel}:generateContent?key=${apiKey}`;
-
 // --- UI Update Helpers ---
-const statusIds = ['status-h1', 'status-d1', 'status-h2', 'status-d2', 'status-h3', 'status-tone', 'status-message', 'status-e1', 'status-d3', 'status-e2', 'status-d4', 'status-e3'];
+const statusIds = ['status-h1', 'status-d1', 'status-h2', 'status-d2', 'status-h3', 'status-tone', 'status-e1', 'status-d3', 'status-e2', 'status-d4', 'status-e3', 'status-message']; 
+const originalStatusTexts = {}; // Store original text content
+const encodedTextsCache = {}; // Cache to store the HEX/Tone text to display upon completion
 
 let audioContext;
 let isPlaying = false;
 
 /**
- * Updates the visual status bar to highlight the current playing part.
- * @param {string | null} currentId ID of the part currently playing (e.g., 'h1', 'd1'). Pass null to reset.
+ * Converts a string into a human-readable display string, using
+ * the character itself if it is printable ASCII, or its 0xHEX byte 
+ * notation otherwise.
+ * @param {string} str The input string (e.g., SAME_PREAMBLE + Header).
+ * @returns {string} The display string (e.g., "[0xAB] [0xAB] ZCZC-O-E-L+D-T-E-").
  */
-function updatePlaybackStatus(currentId) {
+function convertToHexDisplay(str) {
+    let output = [];
+    for(let i = 0; i < str.length; i++) {
+        const charCode = str.charCodeAt(i);
+        
+        // Check if the character is a printable ASCII character (Space through Tilde)
+        if (charCode >= 32 && charCode <= 126) {
+            output.push(str[i]);
+        } else {
+            // Otherwise, display it in [0xHEX] format
+            const hex = charCode.toString(16).toUpperCase().padStart(2, '0');
+            output.push(`[0x${hex}]`);
+        }
+    }
+    // Join with a space for readability, as the [0xAB] is often a special case
+    return output.join(' ').trim();
+}
+
+/**
+ * Stores the original text content of a status element by its full ID.
+ * This is called on load/initial setup.
+ */
+function storeOriginalStatusText() {
     statusIds.forEach(id => {
         const element = document.getElementById(id);
         if (element) {
-            element.classList.remove('playing', 'completed');
+            originalStatusTexts[id] = element.textContent;
+        }
+    });
+}
+
+/**
+ * Retrieves the original text content for a given base ID (e.g., 'h1').
+ */
+function getOriginalStatusText(baseId) {
+    const fullId = statusIds.find(id => id.replace('status-', '') === baseId);
+    return originalStatusTexts[fullId] || baseId; 
+}
+
+
+/**
+ * Updates the visual status bar to highlight the current playing part and changes the text.
+ * @param {string | null} currentId ID of the part currently playing (e.g., 'h1', 'd1'). Pass null to reset.
+ * @param {string | null} encodedText Text to display while playing (only for FSK/Tone).
+ */
+function updatePlaybackStatus(currentId, encodedText = null) {
+    statusIds.forEach(id => {
+        const element = document.getElementById(id);
+        if (element) {
+            element.classList.remove('playing');
             
             // Check if the current element's base ID matches the playing ID (e.g., 'status-h1' vs 'h1')
             const baseId = id.replace('status-', '');
 
+            // 1. Handle Text Reset/Persistence:
+            if (currentId !== null && baseId !== currentId && originalStatusTexts[id]) {
+                 // Only reset text if a new sequence is starting (via 'reset' or if it's not the current playing element)
+                 if (element.classList.contains('completed') === false) {
+                     element.textContent = originalStatusTexts[id];
+                 }
+            }
+
             if (baseId.includes(currentId)) {
                     element.classList.add('playing');
+                    element.classList.remove('completed');
+                    // 2. Set Encoded Text for the currently playing element
+                    if (encodedText !== null) {
+                        element.textContent = encodedText;
+                        encodedTextsCache[id] = encodedText; // Cache the encoded text
+                    }
             }
             
             // Determine index for completion check
             const currentIndex = statusIds.findIndex(i => i.includes(currentId));
             const elementIndex = statusIds.indexOf(id);
 
-            if (currentId === null) {
-                // Special case: sequence finished. Mark all as completed.
+            if (currentId === 'reset') {
+                 // Initial cleanup - remove all completion status
+                 element.classList.remove('completed');
+                 if (originalStatusTexts[id]) element.textContent = originalStatusTexts[id];
+                 
+            } else if (currentId === null) {
+                // **FIX: Sequence finished. Mark all as completed and leave text as the encoded version.**
+                element.classList.remove('playing');
                 element.classList.add('completed');
-                element.classList.remove('playing'); 
+                // Persist the encoded text if it was used, otherwise use the original text.
+                element.textContent = encodedTextsCache[id] || originalStatusTexts[id];
+
             } else if (elementIndex < currentIndex) {
                 // Mark preceding elements as completed
                 element.classList.add('completed');
+                element.classList.remove('playing');
+                // Ensure text remains encoded/correct upon completion
+                element.textContent = encodedTextsCache[id] || originalStatusTexts[id];
             }
         }
     });
 
     if (currentId === null) {
-        // If finished, briefly show "Completed" then reset all
-        setTimeout(() => {
-            statusIds.forEach(id => {
-                const element = document.getElementById(id);
-                if (element) {
-                    element.classList.remove('completed');
-                    element.classList.add('border-gray-400', 'text-gray-600');
-                    element.classList.remove('playing');
-                }
-            });
-        }, 1000);
+        // If finished, skip the timeout reset so the green/changed text remains.
+        setPlayingState(false); // This ensures the button is re-enabled
     }
 }
 
@@ -95,6 +156,7 @@ document.getElementById('emitter').addEventListener('input', updateSamePreview);
 
 window.onload = () => {
         updateSamePreview(); // Initial setup of the preview
+        storeOriginalStatusText(); // Store original texts on load
 };
 
 function setPlayingState(loading, error = null) {
@@ -117,7 +179,7 @@ function setPlayingState(loading, error = null) {
     }
 }
 
-// --- Audio Buffer Generation Functions (Omitted for brevity, but exist in file) ---
+// --- Audio Buffer Generation Functions ---
 
 /**
  * Converts a base64 string of PCM audio data to an ArrayBuffer.
@@ -170,73 +232,6 @@ function pcmToWav(pcm16, sampleRate) {
 
     return new Blob([buffer], { type: 'audio/wav' });
 }
-
-
-/**
- * Fetches audio data for the alert message using the Gemini TTS API.
- */
-async function fetchMessageAudio(text, retryCount = 0) {
-    const payload = {
-        contents: [{
-            parts: [{ text: text }]
-        }],
-        generationConfig: {
-            responseModalities: ["AUDIO"],
-            speechConfig: {
-                voiceConfig: {
-                    prebuiltVoiceConfig: { voiceName: "Charon" }
-                }
-            }
-        },
-        model: ttsModel
-    };
-
-    const maxRetries = 5;
-    const delay = Math.pow(2, retryCount) * 1000;
-
-    try {
-        const response = await fetch(ttsApiUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-        });
-
-        if (!response.ok) {
-            const errorBody = await response.json();
-            throw new Error(`TTS API failed: ${response.status} - ${errorBody.error?.message || 'Unknown error'}`);
-        }
-
-        const result = await response.json();
-        const part = result?.candidates?.[0]?.content?.parts?.[0];
-        const audioData = part?.inlineData?.data;
-        const mimeType = part?.inlineData?.mimeType;
-
-        if (audioData && mimeType && mimeType.startsWith("audio/L16")) {
-            const sampleRateMatch = mimeType.match(/rate=(\d+)/);
-            const sampleRate = sampleRateMatch ? parseInt(sampleRateMatch[1], 10) : AUDIO_SAMPLE_RATE;
-
-            const pcmData = base64ToArrayBuffer(audioData);
-            const pcm16 = new Int16Array(pcmData);
-            const wavBlob = pcmToWav(pcm16, sampleRate);
-            const audioUrl = URL.createObjectURL(wavBlob);
-
-            return audioUrl;
-        } else {
-            throw new Error("Invalid audio data or MIME type received from TTS API.");
-        }
-
-    } catch (error) {
-        if (retryCount < maxRetries) {
-            console.warn(`TTS fetch failed (attempt ${retryCount + 1}). Retrying in ${delay / 1000}s...`);
-            await new Promise(resolve => setTimeout(resolve, delay));
-            return fetchMessageAudio(text, retryCount + 1);
-        } else {
-            console.error("Failed to fetch TTS audio after multiple retries.", error);
-            throw new Error("Could not generate alert message audio.");
-        }
-    }
-}
-
 
 /**
  * Generates the EAS Attention Signal (853/960 Hz tones)
@@ -326,10 +321,12 @@ async function handleGenerationAndPlay() {
     setPlayingState(true);
     const sameData = updateSamePreview();
     const sameHeaderString = sameData.sameString;
-    const messageText = document.getElementById('message-text').value;
     const delayDuration = 1.0; 
     const headerStatusIds = ['h1', 'd1', 'h2', 'd2', 'h3'];
     const eomStatusIds = ['e1', 'd3', 'e2', 'd4', 'e3'];
+    
+    // Clear the cache of encoded texts when a new generation starts
+    Object.keys(encodedTextsCache).forEach(key => delete encodedTextsCache[key]);
     
     try {
         if (!audioContext || audioContext.state === 'closed') {
@@ -341,32 +338,33 @@ async function handleGenerationAndPlay() {
             await audioContext.resume();
         }
 
-        // --- Prepend Preamble to the SAME Header String ---
+        // --- Prepend Preamble to the SAME Strings ---
         const fullHeaderString = SAME_PREAMBLE + sameHeaderString;
+        const fullEomString = SAME_PREAMBLE + "NNNN"; 
         // --------------------------------------------------------
-
-        // 2. Fetch TTS Audio (Parallel Fetch)
-        const messageAudioUrl = await fetchMessageAudio(messageText);
 
         // 3. Generate Local EAS Tones
         const headerFSKBuffer = generateFSK(fullHeaderString, audioContext);
         const asBuffer = generateAttentionSignal(8.0, audioContext); 
-        const eomFSKBuffer = generateFSK("NNNN", audioContext); 
         const silenceBuffer = generateSilenceBuffer(delayDuration, audioContext);
-
-        // 4. Decode TTS Audio URL into Buffer
-        const messageResponse = await fetch(messageAudioUrl);
-        const messageArrayBuffer = await messageResponse.arrayBuffer();
-        const messageBuffer = await audioContext.decodeAudioData(messageArrayBuffer);
+        const eomFSKBuffer = generateFSK(fullEomString, audioContext); 
+        
+        // Using a placeholder silence buffer for the message step
+        const messageBuffer = generateSilenceBuffer(1.0, audioContext); 
 
         // 5. Sequence and Playback (with Status Updates)
         let currentTime = audioContext.currentTime;
         let nextStatusTime = 0; // Relative time from the start of the sequence
         const numRepeats = 3;
+        const encodedDelayText = getOriginalStatusText('d1'); 
+
+        // Convert the strings to the new hybrid display format
+        const headerDisplayString = convertToHexDisplay(fullHeaderString);
+        const eomDisplayString = convertToHexDisplay(fullEomString);
 
         // --- Helper to schedule status updates ---
-        const scheduleStatusUpdate = (id, delaySeconds) => {
-            setTimeout(() => updatePlaybackStatus(id), delaySeconds * 1000);
+        const scheduleStatusUpdate = (id, delaySeconds, encodedText = null) => {
+            setTimeout(() => updatePlaybackStatus(id, encodedText), delaySeconds * 1000);
         };
         
         // --- Part 1: SAME Header FSK (3x with 1.0s delay) ---
@@ -375,7 +373,7 @@ async function handleGenerationAndPlay() {
 
         for (let i = 0; i < numRepeats; i++) {
             // 1a. Schedule Status for Header
-            scheduleStatusUpdate(headerStatusIds[statusIndex], nextStatusTime);
+            scheduleStatusUpdate(headerStatusIds[statusIndex], nextStatusTime, headerDisplayString);
 
             // 1b. Play Header
             const headerSource = audioContext.createBufferSource();
@@ -389,7 +387,7 @@ async function handleGenerationAndPlay() {
             // 1c. Insert Delay (Silence)
             if (i < numRepeats - 1) {
                 // Schedule Status for Delay
-                scheduleStatusUpdate(headerStatusIds[statusIndex], nextStatusTime);
+                scheduleStatusUpdate(headerStatusIds[statusIndex], nextStatusTime, encodedDelayText);
 
                 // Play Delay
                 const silenceSource = audioContext.createBufferSource();
@@ -403,7 +401,8 @@ async function handleGenerationAndPlay() {
         }
 
         // --- Part 2: Attention Signal (8 seconds) ---
-        scheduleStatusUpdate('tone', nextStatusTime);
+        // Text to display: The frequency names
+        scheduleStatusUpdate('tone', nextStatusTime, getOriginalStatusText('tone'));
         const asDuration = asBuffer.duration;
         const asSource = audioContext.createBufferSource();
         asSource.buffer = asBuffer;
@@ -412,8 +411,8 @@ async function handleGenerationAndPlay() {
         currentTime += asDuration;
         nextStatusTime += asDuration;
 
-        // --- Part 3: Message TTS ---
-        scheduleStatusUpdate('message', nextStatusTime);
+        // --- Part 3: Message TTS (Using placeholder silence) ---
+        scheduleStatusUpdate('message', nextStatusTime, getOriginalStatusText('message')); // Using original text
         const messageDuration = messageBuffer.duration;
         const messageSource = audioContext.createBufferSource();
         messageSource.buffer = messageBuffer;
@@ -422,13 +421,16 @@ async function handleGenerationAndPlay() {
         currentTime += messageDuration;
         nextStatusTime += messageDuration;
 
-        // --- Part 4: End of Message (EOM) FSK (3x with 1.0s delay) ---
+        // --- Part 4: End of Message (EOM) FSK (Limited to 3 Repetitions) ---
         const eomDuration = eomFSKBuffer.duration;
         statusIndex = 0; 
         
-        for (let i = 0; i < numRepeats; i++) {
-            // 4a. Schedule Status for EOM
-            scheduleStatusUpdate(eomStatusIds[statusIndex], nextStatusTime);
+        // Limited to 3 repetitions to match common broadcast practice.
+        const eomRepeats = 3; 
+        
+        for (let i = 0; i < eomRepeats; i++) {
+            // 4a. Schedule Status for EOM - Use modulo for status cycling
+            scheduleStatusUpdate(eomStatusIds[statusIndex % eomStatusIds.length], nextStatusTime, eomDisplayString);
 
             // 4b. Play EOM
             const eomSource = audioContext.createBufferSource();
@@ -440,9 +442,9 @@ async function handleGenerationAndPlay() {
             statusIndex++;
 
             // 4c. Insert Delay (Silence)
-            if (i < numRepeats - 1) {
-                // Schedule Status for Delay
-                scheduleStatusUpdate(eomStatusIds[statusIndex], nextStatusTime);
+            if (i < eomRepeats - 1) {
+                // Schedule Status for Delay - Use modulo for status cycling
+                scheduleStatusUpdate(eomStatusIds[statusIndex % eomStatusIds.length], nextStatusTime, encodedDelayText);
 
                 // Play Delay
                 const silenceSource = audioContext.createBufferSource();
@@ -457,10 +459,9 @@ async function handleGenerationAndPlay() {
 
         // 6. Final Cleanup
         const totalDuration = currentTime - audioContext.currentTime;
-        // Schedule final cleanup and status reset
+        // Schedule final cleanup and status update to permanently complete status
         setTimeout(() => {
-            setPlayingState(false);
-            updatePlaybackStatus(null); 
+            updatePlaybackStatus(null); // Passing null triggers the final completion state
         }, totalDuration * 1000);
         
     } catch (error) {
